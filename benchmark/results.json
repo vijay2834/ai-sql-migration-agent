@@ -1,0 +1,12 @@
+{
+  "hql": {
+    "n": 20,
+    "sqlglot_only": 11,
+    "agent": 20
+  },
+  "heldout": {
+    "n": 10,
+    "sqlglot_only": 2,
+    "agent": 7
+  }
+}
