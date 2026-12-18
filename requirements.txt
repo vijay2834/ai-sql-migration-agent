@@ -1,4 +1,4 @@
-sqlglot>=30
+sqlglot==30.31.0
 duckdb>=1.0
 anthropic>=0.70
 pytest>=8

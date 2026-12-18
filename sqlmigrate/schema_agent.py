@@ -72,5 +72,6 @@ class SchemaAgent:
         if t.partition_cols:
             pcol, ptype = next(iter(t.partition_cols.items()))
             # Hive string partitions like dt='2024-01-01' become DATE partitions in BigQuery
-            ddl += f"\nPARTITION BY {'PARSE_DATE(\"%Y-%m-%d\", ' + pcol + ')' if ptype == 'STRING' else pcol}"
+            part_expr = f'PARSE_DATE("%Y-%m-%d", {pcol})' if ptype == "STRING" else pcol
+            ddl += f"\nPARTITION BY {part_expr}"
         return ddl + ";"
